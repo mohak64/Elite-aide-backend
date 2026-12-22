@@ -13,8 +13,10 @@ import re
 # Configure logging
 logging.basicConfig(level=logging.DEBUG)
 
-# Replace with your OpenAI API key (remove from code for deployment)
-os.environ["OPENAI_API_KEY"] = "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"
+# The OpenAI key is read from the environment. Never commit a real key.
+# Example: OPENAI_API_KEY=your-test-key-here
+if not os.environ.get("OPENAI_API_KEY"):
+    logging.warning("OPENAI_API_KEY is not set, so /process_input will not work")
 
 # Define task structure
 class Task:
